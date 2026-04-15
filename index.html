@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giáo trình Java</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: var(--box-shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0.8rem;
+            border-radius: var(--border-radius);
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .main-content {
+            padding: 2rem 0;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--secondary-color);
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-title p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .lesson-number {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.8rem;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .lesson-content {
+            padding: 1.5rem;
+        }
+
+        .lesson-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            color: var(--secondary-color);
+        }
+
+        .lesson-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .lesson-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background-color: rgba(46, 204, 113, 0.2);
+            color: var(--success-color);
+        }
+
+        .status-in-progress {
+            background-color: rgba(52, 152, 219, 0.2);
+            color: var(--primary-color);
+        }
+
+        .status-not-started {
+            background-color: rgba(149, 165, 166, 0.2);
+            color: #95a5a6;
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #bdc3c7;
+            margin-bottom: 0.5rem;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 1rem;
+            color: #95a5a6;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+
+            .page-title h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">📚 Giáo trình JAVA</div>
+                <nav>
+                    <ul>
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Khóa học</a></li>
+                        <li><a href="#">Bài học</a></li>
+                        <li><a href="#">Thảo luận</a></li>
+                        <li><a href="#">Liên hệ</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-title">
+                <h1>Khóa Học Lập Trình JAVA</h1>
+                <!-- <p>Hoàn thành 12 bài học để nắm vững kiến thức cơ bản về lập trình web</p> -->
+            </div>
+
+            <!-- Lessons Grid -->
+            <div class="lessons-grid">
+                <!-- Bài học 1 -->
+                <div class="lesson-card">
+                    <div class="lesson-number">Bài 1</div>
+                    <div class="lesson-content">
+                        <h3 style="text-transform: uppercase;" class="lesson-title">Programming thinking</h3>
+                        <div class="lesson-meta">
+                            <span>Thời lượng: 120 phút</span>
+                            <a href="./intro1.html">Vào bài học</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bài học 1 -->
+                <div class="lesson-card">
+                    <div class="lesson-number">Bài 2</div>
+                    <div class="lesson-content">
+                        <h3 style="text-transform: uppercase;" class="lesson-title">Java programming language</h3>
+                        <div class="lesson-meta">
+                            <span>Thời lượng: 120 phút</span>
+                            <a href="./Intro.html">Vào bài học</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 3</div>
+                        <div class="lesson-content">
+                            <h3 style="text-transform: uppercase;" class="lesson-title">Conditional statement</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./Condition.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 4</div>
+                        <div class="lesson-content">
+                            <h3 style="text-transform: uppercase;" class="lesson-title">LOOP</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./Loop.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 5</div>
+                        <div class="lesson-content">
+                            <h3 style="text-transform: uppercase;" class="lesson-title">Java Strings</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./string.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 8-9</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">ARRAY</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./array.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+              
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 10</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> OOP OVERVIEW - CLASSES & OBJECTS</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./OOP/obj1.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                  <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 11</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">Phương thức trong java</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href=".">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 12</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> ENCAPSULATION & ACCESS MODIFIERS</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./OOP/obj2.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 13</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> STATIC MEMBERS & OBJECT CLASS</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./OOP/obj3.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 14</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> INHERITANCE</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./OOP/obj4.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 15</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">POLIYMORPHISM</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./OOP/obj5.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 16</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">ABSTRACTION</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./OOP/obj7.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 17</div>
+                        <div class="lesson-content">
+                            <h3 style="text-transform: uppercase;" class="lesson-title"> Singleton & Factory Pattern</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./design pattern/ds1.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 18</div>
+                        <div class="lesson-content">
+                            <h3 style="text-transform: uppercase;" class="lesson-title"> Builder & Prototype Patternr</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./design pattern/ds2.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 19</div>
+                        <div class="lesson-content">
+                            <h3 style="text-transform: uppercase;" class="lesson-title"> Adapter & Decorator Pattern</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./design pattern/ds3.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 20</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">LOCALDATE</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./localDate.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 21</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> LOCALTIME</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./LocalTime.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 22</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> EXERCISES DATE & TIME</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 23</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> EXCEPTION FUNDAMENTALS </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls22.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 24</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> THROWING EXCEPTIONS </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls23.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 25</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">COLLECTIONS FRAMEWORK </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls24.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 26</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">SET & MAP </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls25.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 27</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">EXERCISES COLLECTIONS FRAMEWORK </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 28</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> QUEUE & UTILITIES </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls26.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <!-- Bài học 1 -->
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 29</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> COMPARABLE & COMPARATOR </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls27.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 30</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> EXERCISES COLLECTIONS FRAMEWORK &  COMPARE</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 31</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> LAMBDA EXPRESSIONS</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls28.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 32</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">STREAM API BASICS</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls29.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 33</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">ADVANCED STREAM API</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls30.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 34</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">FILE I/O & STREAMS</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls31.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 35</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">NIO & SERIALIZATION</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="./ls32.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 36</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title"> SQL FUNDAMENTALS</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="../SQL/SQL1.HTML">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 37</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">DATABASE RELATIONSHIPS</h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="../SQL/SQL2.HTML">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 38</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">SQL ADVANCED </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="../SQL/SQL3.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 39</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">SQL EXERCISES </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 40</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">JDBC BASICS </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="../SQL/JDBC.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lessons-grid">
+                    <div class="lesson-card">
+                        <div class="lesson-number">Bài 41</div>
+                        <div class="lesson-content">
+                            <h3 class="lesson-title">JDBC ADVANCED </h3>
+                            <div class="lesson-meta">
+                                <span>Thời lượng: 120 phút</span>
+                                <a href="../SQL/JDBCAdvance.html">Vào bài học</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <!-- <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Về chúng tôi</h3>
+                    <p>Học Tập Online cung cấp các khóa học chất lượng cao với nội dung cập nhật và phương pháp giảng dạy hiện đại.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên kết nhanh</h3>
+                    <a href="#">Trang chủ</a>
+                    <a href="#">Khóa học</a>
+                    <a href="#">Bài học</a>
+                    <a href="#">Liên hệ</a>
+                </div>
+                <div class="footer-section">
+                    <h3>Liên hệ</h3>
+                    <p>Email: contact@hoconline.com</p>
+                    <p>Điện thoại: 0123 456 789</p>
+                    <p>Địa chỉ: 123 Đường ABC, Quận 1, TP.HCM</p>
+                </div>
+            </div> -->
+            <div class="copyright">
+                &copy; 2025 Học Tập Online. GV: Nguyễn Đình Mạnh
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
